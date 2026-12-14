@@ -1,0 +1,198 @@
+name: Build APK
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Write project files
+        run: |
+          echo MIIJ7gIBAzCCCZgGCSqGSIb3DQEHAaCCCYkEggmFMIIJgTCCBagGCSqGSIb3DQEHAaCCBZkEggWVMIIFkTCCBY0GCyqGSIb3DQEMCgECoIIFQDCCBTwwZgYJKoZIhvcNAQUNMFkwOAYJKoZIhvcNAQUMMCsEFAO5mSe96POy+3iexg7AIYa46wX7AgInEAIBIDAMBggqhkiG9w0CCQUAMB0GCWCGSAFlAwQBKgQQnMp35XG37Cp+0+BZyJBi5QSCBNAqd2/vqh4bYYR/UVHewShSzihyeB+SV+OsbDOnzbJmSCLm2GAi4ggmticf2+Ii0Vsb6ENoEtNOBoDvW8sof2lIHWupWdIBI/tO8mMgyXZlGuMWQqtlTczBIE/Sldli0RLJ4hwfn6mPa/NfMeFcdNJEFraeYUEoyVo5cOGaJ1ZiVn5o4aEeS04ImUOdV1JQ2nVQkRTNB7/0ANnfFW6IBf3ktpc8N6MuvXPe/2RjbLMkKWCvbQS4yGw995b9kgxqQoz+zeyNvapIchsVrwfSNfegl/16Oxk8mz8EZhkcgB3oZr/qA4MJ/PxmvoG8dfpp6yOOuZ+xBckWoDvDFuReQEV9xWfbNSR+GrFPR62zsc1FLetTuFc4mG1isRSAGVe0wZW5olUdReS4BWVDUX63dPA36SGSg2Xi9C6IwEzSKfkZYOiv67Op8YLrVYO5r//lAHWGu1x/Bg2tCJ1/Ca2SVJvw5lfcTMk6OyHX6PBzCSIxrGfYTNjlWhgyZoqftvxNfR0PG6c1qUSFuEoHxy+Z7xfmsFYxsAv2VMeStus+owX6OAlQtCvMOnmw5yt1fWveiZRIZ9ZsD5z8K3UUN6bQCOTi4+H2DYTUVLRbYvvjTK2aNiHfpgpc/rDhBTSVFo0FtiGNyyOh9CSGd9og7BBMD1uPDjW0l7JafaAcTIvwfb97IRdUP8DFFd/a4N05mus7AbPxGfWUoJrCOXQHde0A5KGeTUrrbe8uFdIA9NHFjA5YeTptfXgIeUhpznFEyMOduECUtqunrPCm0CNQ+L7oPcWL9HCn9dpmW8dUpvxI5NGMXuD0gDdG57QQeMeVd4zsadAwK4COJh8QkDfHMcQY1cgHzFtlEwHO1KBLzS01Yjw/XhzoO9pujbq4HCGIHtRdBkmAbPvVmA4F5sjChocdy3Rvfm1iTk6w2QtNVvX6IJ7pebtBg+fu3CsIbF04bTAna1v5PZhZnIWx2JEGwJ2l08MPUg7KMPvtfGG22pFHIB1X5f3muoJZzgA3SIIWaGYDjbqTnQNJNkIJ1lwERFu0lNiTlQH8rzQTONJaP0Rf61f23B7zokmasCEl9A2Wm5Qs1nBNDqFTRdK7RwykC29aIIO3D/ZmBd4KWY/9oHwMqD03au6PLgoIUx9uEvb/Uvx8sXX1RpQNXWlBJu+WfeS91gi0+MPBkOpI1YPP48bDv2y+euZdqMC4N5mN73eYmzX/lwK1y9VZ5+2qiJfoSvlwhio/D9x/Lw5N/OUX1xE/Sj2EqaS7BMWn+xEw/OEZ+T5m/tT2FrzOjnqqcYOY9gM9Z6ZoLmMP7j3Yo2vDswHH0rnaLt2fRy8GEw4rvabvycqZYucjsbzJKwdmzjscTU0NJvJWngAxtaTY69nO0V2dPT8xvZ8miGmXNbYokyJCc+xSymTkQ03/9vyWrEp8USOaQJ1GUB5j0feWb6Kfx7Uqsr8otVy2Sar6lHAJKb5zTVXLAbjA6yRNJTLmjOskNNRIFUljZKguRMq93wEcfCurX3hKD22M9mddhilroMzclLBYUmupdy1bxk+lWyYsfxzzMgZ4UOQBLNModU/NxrzU42c93dl8YAETbt+AVXkM5WmQskDYWecNVQFCy2ghhuybH4GkxJYwaYNUzNQUqg5oSvE0hTE6MBUGCSqGSIb3DQEJFDEIHgYAcwBhAG0wIQYJKoZIhvcNAQkVMRQEElRpbWUgMTc5NzI1OTIxNzEyNDCCA9EGCSqGSIb3DQEHBqCCA8IwggO+AgEAMIIDtwYJKoZIhvcNAQcBMGYGCSqGSIb3DQEFDTBZMDgGCSqGSIb3DQEFDDArBBTddnWoSnOIfAjl4cts7gyBvomVlQICJxACASAwDAYIKoZIhvcNAgkFADAdBglghkgBZQMEASoEEJZTdSo5YtIb7DGRy3nyLxmAggNAu/12/R9PMzHGzip5Duy/QZtIst6YNOrc2uJO512r/VYcnGGWmzJ97O9rDJeEYMijjJslMp9D62xCjuh2o+/QO7obR18iJYNyughMEfTPnw6SS15L/FkrlI8YcW34ni8MV3J4ksIjAJwyEdi+noBGQOsDf4vAZ5HKB/Rrr8udd50iMAuJi+8fGdwApcHLCuQXghHkANUlpSIzOHk6RcdW0Et7q5RWHkZ3AHcnJPVSc43sfstolNNsd6eqddbm7HAq8rQcdkV0431t8UWUkmaXqNJAvRRYazVG4cy+nrUitBrCcSN81U+vQSIRJ6Y75zx/M14Zd2Xgw5SJBr63sWDU156laIvIxBCp0iqgMotB6zFFHvAixQmCF3IltKMYE9S2WgO8hEjZzKTYoP/i8uPMUeZ6hRxOekTCTHaXrf6LIUOqD/YcOJ6nFGQCU8EctRfRiR3Yvr72SMvqupjjNkU9k6qgXy0Nf47wNyO5I+gJhSBB+4Q0EZML6MGXA2CAkjFunYVvv82p1yccJg93i+TtlMkT9mrU19qUfnsy6GnADiPJ5q+F6/ogqK1ZX5kAwQxVqCecyScuBxsrPqAbptrlfRkQ7Th7iLjxGA48D2n0KcmN6GeCgPzhuKVTZwwAA/RNQ2aWzuZr9weMELaayHZ8AVkp1Sy9k+vNos+uJCaSpLoRlSsAMe7TiaPI0mWiIMth6EJbQzGpk5hn2nUJ1wOBZ+zBWMkxpxOWkMhM/DxRXmOHz/tui5Sqnnu9WdIcli1Hfh5Ro3YQsaFE0vZrDVW1g10mqB7fuIGgkgL0rfdBfZ+yZXOW0FxhLj/sct73aLhjkP+wWb7kZYct4ZEACFgU4ftUAWJe7rnupRsdAVoTf/DBRcVzgmWQJQKY1XydMV2fZ6FGcWxFQN5P0NQzGFlQr/H+s45gC6UvVvb0Xv2S3+YHyU1doVuyHMSYMUr03/5xSK2hAbeJseqAJ2YH5TMKPR4IzmwUZN0dGiEwfS6RokQiko+o2mIi1APv0yt5Oj82l+rqtr5XXMl+iFL2kL8nLc1j7I4cQ0fNRQ1rVaia23BBCch8qs2pMPYz5/LId0EvkN5vQLMrmfLL3BJTIHxWxTBNMDEwDQYJYIZIAWUDBAIBBQAEIG64kxApwOwbVdCBpHRg3YP86j0CnKLi1IlA09IMX+pWBBTL1vkSZsL0PJCdyciaaZRofGRvCwICJxA= | base64 -d > app.keystore
+          cat > settings.gradle <<'EOF'
+          pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
+          dependencyResolutionManagement { repositories { google(); mavenCentral() } }
+          include ':app'
+          EOF
+          mkdir -p app
+          cat > app/build.gradle <<'EOF'
+          plugins { id 'com.android.application' version '8.5.2' }
+          android {
+            namespace 'com.sam.shortscount'
+            compileSdk 34
+            signingConfigs { debug { storeFile rootProject.file('app.keystore'); storePassword 'android'; keyAlias 'sam'; keyPassword 'android' } }
+            defaultConfig { applicationId 'com.sam.shortscount'; minSdk 26; targetSdk 34; versionCode 1; versionName '1.0' }
+
+          }
+          EOF
+          mkdir -p app/src/main
+          cat > app/src/main/AndroidManifest.xml <<'EOF'
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+            <application android:label="Shorts Count">
+              <activity android:name=".MainActivity" android:exported="true">
+                <intent-filter>
+                  <action android:name="android.intent.action.MAIN"/>
+                  <category android:name="android.intent.category.LAUNCHER"/>
+                </intent-filter>
+              </activity>
+              <service android:name=".CounterService" android:exported="false"
+                  android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+                <intent-filter><action android:name="android.accessibilityservice.AccessibilityService"/></intent-filter>
+                <meta-data android:name="android.accessibilityservice" android:resource="@xml/service"/>
+              </service>
+            </application>
+          </manifest>
+          EOF
+          mkdir -p app/src/main/res/xml
+          cat > app/src/main/res/xml/service.xml <<'EOF'
+          <accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+            android:accessibilityEventTypes="typeViewScrolled"
+            android:packageNames="com.google.android.youtube"
+            android:accessibilityFeedbackType="feedbackGeneric"
+            android:accessibilityFlags="flagReportViewIds"
+            android:canRetrieveWindowContent="true"
+            android:notificationTimeout="100"/>
+          EOF
+          mkdir -p app/src/main/java/com/sam/shortscount
+          cat > app/src/main/java/com/sam/shortscount/CounterService.java <<'EOF'
+          package com.sam.shortscount;
+
+          import android.accessibilityservice.AccessibilityService;
+          import android.content.SharedPreferences;
+          import android.os.Handler;
+          import android.os.Looper;
+          import android.os.PowerManager;
+          import android.view.accessibility.AccessibilityEvent;
+          import android.view.accessibility.AccessibilityNodeInfo;
+          import java.time.LocalDate;
+
+          public class CounterService extends AccessibilityService {
+            private int lastIndex = -1;
+            private final Handler timer = new Handler(Looper.getMainLooper());
+            private final Runnable tick = new Runnable() {
+              @Override
+              public void run() {
+                if (watchingShorts()) add("t:");
+                timer.postDelayed(this, 1000);
+              }
+            };
+
+            @Override
+            protected void onServiceConnected() {
+              timer.removeCallbacks(tick);
+              timer.post(tick);
+            }
+
+            @Override
+            public void onDestroy() {
+              timer.removeCallbacks(tick);
+              super.onDestroy();
+            }
+
+            private boolean watchingShorts() {
+              if (!getSystemService(PowerManager.class).isInteractive()) return false;
+              AccessibilityNodeInfo root = getRootInActiveWindow();
+              if (root == null) return false;
+              for (AccessibilityNodeInfo n : root.findAccessibilityNodeInfosByViewId(
+                  "com.google.android.youtube:id/reel_recycler")) {
+                if (n.isVisibleToUser()) return true;
+              }
+              return false;
+            }
+
+            private void add(String prefix) {
+              SharedPreferences p = getSharedPreferences("counts", MODE_PRIVATE);
+              String key = prefix + LocalDate.now();
+              p.edit().putInt(key, p.getInt(key, 0) + 1).apply();
+            }
+
+            @Override
+            public void onAccessibilityEvent(AccessibilityEvent e) {
+              AccessibilityNodeInfo node = e.getSource();
+              if (node == null) return;
+              String id = node.getViewIdResourceName();
+              // Shorts pager in the YouTube app
+              if (id == null || !id.endsWith("/reel_recycler")) return;
+              int index = e.getFromIndex();
+              // wait until one Short fills the screen
+              if (index < 0 || index != e.getToIndex() || index == lastIndex) return;
+              lastIndex = index;
+              add("n:");
+            }
+
+            @Override
+            public void onInterrupt() {}
+          }
+          EOF
+          mkdir -p app/src/main/java/com/sam/shortscount
+          cat > app/src/main/java/com/sam/shortscount/MainActivity.java <<'EOF'
+          package com.sam.shortscount;
+
+          import android.app.Activity;
+          import android.content.Intent;
+          import android.content.SharedPreferences;
+          import android.os.Bundle;
+          import android.provider.Settings;
+          import android.view.Gravity;
+          import android.widget.Button;
+          import android.widget.LinearLayout;
+          import android.widget.ScrollView;
+          import android.widget.TextView;
+          import java.time.LocalDate;
+          import java.util.Collections;
+          import java.util.TreeSet;
+
+          public class MainActivity extends Activity {
+            private TextView text;
+
+            @Override
+            protected void onCreate(Bundle b) {
+              super.onCreate(b);
+              LinearLayout box = new LinearLayout(this);
+              box.setOrientation(LinearLayout.VERTICAL);
+              box.setPadding(40, 40, 40, 40);
+              text = new TextView(this);
+              text.setTextSize(20);
+              text.setGravity(Gravity.CENTER);
+              Button button = new Button(this);
+              button.setText("Turn on counting");
+              button.setOnClickListener(v -> startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)));
+              box.addView(button);
+              box.addView(text);
+              ScrollView scroll = new ScrollView(this);
+              scroll.setFitsSystemWindows(true);
+              scroll.addView(box);
+              setContentView(scroll);
+            }
+
+            @Override
+            protected void onResume() {
+              super.onResume();
+              SharedPreferences p = getSharedPreferences("counts", MODE_PRIVATE);
+              TreeSet<String> days = new TreeSet<>(Collections.reverseOrder());
+              days.add(LocalDate.now().toString());
+              for (String key : p.getAll().keySet()) days.add(key.substring(2));
+              StringBuilder out = new StringBuilder("Daily history\n");
+              for (String day : days) {
+                int secs = p.getInt("t:" + day, 0);
+                out.append("\n").append(day)
+                   .append("\n").append(p.getInt("n:" + day, 0)).append(" Shorts, ")
+                   .append(secs / 3600).append("h ").append(secs / 60 % 60).append("m ")
+                   .append(secs % 60).append("s\n");
+              }
+              text.setText(out.toString());
+            }
+          }
+          EOF
+      - run: gradle assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ShortsCount-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
